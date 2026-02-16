@@ -94,13 +94,45 @@
         <div id="level_container" class="flex justify-center flex-wrap gap-4 mt-10">
 
         </div>
+        <div class="flex justify-center mt-10">
+            <div class="join">
+                <!-- search -->
+                <div>
+                    <label class="input validator join-item">
+
+                        <input id="input_search" type="text" placeholder="Search" required />
+                    </label>
+
+                </div>
+                <button id="btn_search" class="btn btn-primary join-item">Search</button>
+            </div>
+        </div>
+        <!-- manage spinner loading -->
+        <div id="spinner" class="flex justify-center items-center py-10 hidden">
+            <span class="loading loading-bars loading-xl"></span>
+        </div>
         <div id="word_container"
             class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-10 bg-gray-100 p-10 rounded-lg">
-            <div class="flex flex-col items-center justify-center col-span-4">
+            <div class="flex flex-col items-center justify-center col-span-full">
                 <p class="text-gray-500">আপনি এখনো কোন Lesson Select করেননি</p>
                 <h2 class="text-2xl font-bold text-primary mt-2">একটি Lesson Select করুন।</h2>
             </div>
         </div>
+        <!-- Open the modal using ID.showModal() method -->
+        <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+            <div class="modal-box">
+                <div id="word_detail">
+
+                </div>
+
+                <div class="modal-action">
+                    <form method="dialog">
+                        <!-- if there is a button in form, it will close the modal -->
+                        <button class="btn">Close</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
 
 
     </section>
