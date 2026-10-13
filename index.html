@@ -1,203 +1,603 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- title and logo -->
-    <title>English janala</title>
+    <title>English জানালা • ইংরেজি শিখুন সহজে ও আত্মবিশ্বাসের সাথে</title>
     <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon">
-    <!-- style sheet -->
-    <link rel="stylesheet" href="style.css">
-    <!-- font awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- tailwind daisyUi -->
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- font poppins -->
+
+    <!-- Google Fonts: Poppins (English) & Hind Siliguri (Bengali) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Tailwind CSS (CDN with Custom Config) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1E60E8',
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            200: '#BFDBFE',
+                            500: '#1E60E8',
+                            600: '#1751CA',
+                            700: '#1442A8',
+                        },
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        dark: '#0F172A',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        bangla: ['Hind Siliguri', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Styles -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
-    <header>
-        <!-- navbar -->
-        <div class="navbar  bg-[#ECF6FE] shadow-sm">
-            <div class="navbar-start">
-                <a class="flex items-center justify-center gap-2">
-                    <span class="font-bold text-xl">English</span>
-                    <img src="./assets/logo.png" alt="">
-                    <span class=" font-bangla text-xl">জানালা</span>
+<body class="bg-slate-50/50 text-slate-800 antialiased font-sans selection:bg-blue-100 selection:text-primary min-h-screen flex flex-col justify-between">
+
+    <!-- ========================================== -->
+    <!-- 1. STICKY GLASSMORPHISM NAVBAR             -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 transition-all duration-200 shadow-xs">
+        <div class="w-11/12 max-w-7xl mx-auto flex items-center justify-between py-3.5">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="font-extrabold text-2xl tracking-tight text-slate-800 group-hover:text-primary transition-colors">English</span>
+                <img src="./assets/logo.png" alt="English Janala Logo" class="w-7 h-7 object-contain group-hover:rotate-12 transition-transform duration-300">
+                <span class="font-bangla font-bold text-2xl text-primary">জানালা</span>
+                <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider bg-blue-100 text-primary px-2 py-0.5 rounded-full ml-1 font-bangla">লার্নিং হাব</span>
+            </a>
+
+            <!-- Desktop Nav Menu -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                <a href="#vocabulary_section" class="hover:text-primary transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-primary text-xs"></i>
+                    <span>লেসনসমূহ (Lessons)</span>
                 </a>
-            </div>
-            <div class="navbar-end">
-                <div class="dropdown dropdown-end">
-                    <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h8m-8 6h16" />
-                        </svg>
-                    </div>
-                    <ul tabindex="-1"
-                        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                        <li><a href="" class="btn btn-outline btn-primary"><i
-                                    class="fa-solid fa-circle-question"></i>FAQ</a></li>
-                        <li><a href="" class="btn btn-outline btn-primary"><i
-                                    class="fa-solid fa-book-open"></i>Learn</a>
-                        </li>
-                        <li><a href="" class="btn btn-outline btn-primary"><i
-                                    class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
-                    </ul>
+                <button onclick="openFlashcardModal()" class="hover:text-primary transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-accent text-xs"></i>
+                    <span>ফ্ল্যাশকার্ড (Practice)</span>
+                </button>
+                <a href="#faq_section" class="hover:text-primary transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question text-secondary text-xs"></i>
+                    <span>জিজ্ঞাসা (FAQ)</span>
+                </a>
+            </nav>
+
+            <!-- Actions: Saved Words & User Area -->
+            <div class="flex items-center gap-3">
+                <!-- Saved Words Drawer Trigger Button -->
+                <button onclick="openSavedDrawer()" 
+                        class="relative p-2.5 rounded-xl border border-slate-200 hover:border-rose-300 bg-white hover:bg-rose-50/50 text-slate-600 hover:text-rose-500 transition-all duration-200 shadow-xs flex items-center gap-2"
+                        title="সংরক্ষিত শব্দ দেখুন"
+                        aria-label="View Saved Words">
+                    <i class="fa-solid fa-heart text-rose-500 text-base"></i>
+                    <span class="text-xs font-semibold hidden sm:inline font-bangla">সেভড শব্দ</span>
+                    <span id="nav_saved_count" class="w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+
+                <!-- Auth / User Greeting -->
+                <div id="user_nav_section">
+                    <a href="#banner_section" class="btn bg-primary hover:bg-blue-700 text-white font-medium text-xs sm:text-sm px-4 py-2 rounded-xl shadow-xs transition-all flex items-center gap-2 font-bangla">
+                        <i class="fa-solid fa-user"></i>
+                        <span>লগইন করুন</span>
+                    </a>
                 </div>
-                <ul class="menu menu-horizontal space-x-4 hidden lg:flex">
-                    <li><a href="" class="btn btn-outline btn-primary"><i
-                                class="fa-solid fa-circle-question"></i>FAQ</a></li>
-                    <li><a href="" class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i>Learn</a>
-                    </li>
-                    <li><a href="" class="btn btn-outline btn-primary"><i
-                                class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
-                </ul>
+
+                <!-- Mobile Menu Hamburger -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
             </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile_menu" class="hidden md:hidden border-t border-slate-200/80 bg-white/95 px-6 py-4 space-y-3 font-semibold text-slate-700">
+            <a href="#vocabulary_section" onclick="toggleMobileMenu()" class="block py-2 hover:text-primary flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-primary"></i> লেসনসমূহ (Lessons)
+            </a>
+            <button onclick="openFlashcardModal(); toggleMobileMenu()" class="w-full text-left py-2 hover:text-primary flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-accent"></i> ফ্ল্যাশকার্ড অনুশীলন (Practice)
+            </button>
+            <a href="#faq_section" onclick="toggleMobileMenu()" class="block py-2 hover:text-primary flex items-center gap-2">
+                <i class="fa-solid fa-circle-question text-secondary"></i> সাধারণ জিজ্ঞাসা (FAQ)
+            </a>
         </div>
     </header>
-    <!-- Banner  -->
-    <section>
-        <div class="w-11/12 mx-auto">
-            <div class="flex justify-between items-center flex-col md:flex-row-reverse flex-1 py-5">
-                <img src="./assets/hero-student.png" />
-                <div class="flex-1 space-y-2 text-center md:text-left ">
-                    <h1 class="text-5xl font-bold"><span class="text-primary">English</span> is Easy!</h1>
-                    <p class="py-6">
-                        আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান,
-                        আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ
-                    </p>
-                    <!-- two input field Name and password -->
-                    <div class="flex gap-2 flex-col items-center md:items-start">
-                        <input type="text" placeholder="Name" class="input input-bordered w-full max-w-xs">
-                        <input type="password" placeholder="Password" class="input input-bordered w-full max-w-xs">
 
+    <main class="flex-grow">
+        <!-- ========================================== -->
+        <!-- 2. HERO / BANNER SECTION                   -->
+        <!-- ========================================== -->
+        <section id="banner_section" class="relative overflow-hidden bg-gradient-to-b from-[#ECF6FE]/90 via-[#F5FAFF] to-slate-50/50 py-12 md:py-20 border-b border-slate-100">
+            <!-- Background Glow elements -->
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-200/40 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute top-1/2 -right-24 w-96 h-96 bg-indigo-100/40 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="w-11/12 max-w-7xl mx-auto relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                    <!-- Left Hero Content -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200/80 shadow-xs text-xs font-semibold text-primary font-bangla">
+                            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            <span>ইন্টারেক্টিভ ভোকাবুলারি লার্নিং প্ল্যাটফর্ম • ব্যাচ ১১</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
+                            <span class="gradient-text">English</span> is Easy!
+                        </h1>
+
+                        <p class="font-bangla text-slate-600 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের <strong class="text-slate-800">Interactive Lessons</strong> ও অডিও উচ্চারণ আপনাকে নিয়ে যাবে অন্য একটি লেভেলে।
+                        </p>
+
+                        <!-- Highlights tags -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 font-bangla text-xs font-medium text-slate-600">
+                            <span class="bg-white/80 border border-slate-200 px-3 py-1.5 rounded-lg shadow-2xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high text-primary"></i> অডিও উচ্চারণ
+                            </span>
+                            <span class="bg-white/80 border border-slate-200 px-3 py-1.5 rounded-lg shadow-2xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-book-bookmark text-secondary"></i> ৭টি পূর্ণাঙ্গ লেসন
+                            </span>
+                            <span class="bg-white/80 border border-slate-200 px-3 py-1.5 rounded-lg shadow-2xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-heart text-rose-500"></i> শব্দ বুকমার্কিং
+                            </span>
+                        </div>
+
+                        <!-- Hero Login / Start Form -->
+                        <div id="hero_auth_container" class="pt-4 flex flex-col items-center lg:items-start">
+                            <form id="hero_login_form" class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-md w-full max-w-md space-y-4">
+                                <h3 class="font-bold text-slate-800 text-base font-bangla flex items-center gap-2">
+                                    <i class="fa-solid fa-right-to-bracket text-primary"></i> আপনার নাম দিয়ে শুরু করুন
+                                </h3>
+                                <div class="space-y-3">
+                                    <div>
+                                        <input type="text" id="hero_input_name" placeholder="আপনার নাম লিখুন (e.g. সজীব)" required
+                                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-primary focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bangla transition-all">
+                                    </div>
+                                    <div>
+                                        <input type="password" id="hero_input_pass" placeholder="পাসওয়ার্ড (ঐচ্ছিক / default: 123456)" 
+                                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-primary focus:ring-2 focus:ring-blue-100 outline-none text-sm transition-all">
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 pt-1">
+                                    <button type="submit" class="btn flex-1 bg-primary hover:bg-blue-700 text-white font-semibold py-2.5 px-5 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 font-bangla">
+                                        <span>Get Started (শুরু করুন)</span>
+                                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                                    </button>
+                                    <a href="#vocabulary_section" class="btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 px-4 rounded-xl transition-all font-bangla text-sm">
+                                        লেসনে যান
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
                     </div>
-                    <button class="btn btn-primary mt-5">Get Started</button>
+
+                    <!-- Right Hero Visual -->
+                    <div class="lg:col-span-5 relative flex justify-center items-center">
+                        <div class="relative w-full max-w-md">
+                            <!-- Background decorative ring -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-blue-400/20 to-indigo-300/20 rounded-3xl transform rotate-3 scale-105 filter blur-xs"></div>
+                            
+                            <img src="./assets/hero-student.png" alt="Student learning English" 
+                                 class="relative z-10 w-full h-auto max-h-[460px] object-contain drop-shadow-xl hover:scale-[1.02] transition-transform duration-300">
+
+                            <!-- Floating badge 1 -->
+                            <div class="absolute -bottom-4 -left-4 sm:left-2 z-20 bg-white/95 backdrop-blur-md border border-slate-200 p-3 rounded-2xl shadow-lg flex items-center gap-3 animate-pulse">
+                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-primary flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-slate-800">Resilient (রেজিলিয়েন্ট)</h5>
+                                    <p class="text-[11px] text-slate-500 font-bangla">অধ্যবসায়ী / প্রতিকূলতাজয়ী</p>
+                                </div>
+                            </div>
+
+                            <!-- Floating badge 2 -->
+                            <div class="absolute top-4 -right-2 sm:right-0 z-20 bg-white/95 backdrop-blur-md border border-slate-200 py-2 px-3.5 rounded-2xl shadow-lg flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                <span class="text-xs font-bold text-slate-800 font-bangla">সহজ ও আনন্দময় পদ্ধতি</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
-    <!--content leson list  -->
-    <section class="w-11/12 mx-auto mt-10">
-        <h1 class="text-center text-4xl font-bold"><span class="text-primary">Let's</span> Learn Vocabularies</h1>
-        <div id="level_container" class="flex justify-center flex-wrap gap-4 mt-10">
+        </section>
 
-        </div>
-        <div class="flex justify-center mt-10">
-            <div class="join">
-                <!-- search -->
-                <div>
-                    <label class="input validator join-item">
-
-                        <input id="input_search" type="text" placeholder="Search" required />
-                    </label>
-
+        <!-- ========================================== -->
+        <!-- 3. VOCABULARY LEARNING SECTION             -->
+        <!-- ========================================== -->
+        <section id="vocabulary_section" class="w-11/12 max-w-7xl mx-auto py-16 scroll-mt-20">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-primary border border-blue-100 text-xs font-semibold font-bangla">
+                    <i class="fa-solid fa-book-open"></i> লেসন ও শব্দভাণ্ডার
                 </div>
-                <button id="btn_search" class="btn btn-primary join-item">Search</button>
-            </div>
-        </div>
-        <!-- manage spinner loading -->
-        <div id="spinner" class="flex justify-center items-center py-10 hidden">
-            <span class="loading loading-bars loading-xl"></span>
-        </div>
-        <div id="word_container"
-            class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-10 bg-gray-100 p-10 rounded-lg">
-            <div class="flex flex-col items-center justify-center col-span-full">
-                <p class="text-gray-500">আপনি এখনো কোন Lesson Select করেননি</p>
-                <h2 class="text-2xl font-bold text-primary mt-2">একটি Lesson Select করুন।</h2>
-            </div>
-        </div>
-        <!-- Open the modal using ID.showModal() method -->
-        <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
-            <div class="modal-box">
-                <div id="word_detail">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+                    <span class="gradient-text">Let's</span> Learn Vocabularies
+                </h2>
+                <p id="current_lesson_title" class="font-bangla text-slate-600 text-base sm:text-lg">
+                    আপনার দক্ষতা অনুযায়ী যেকোনো লেসন বেছে নিন এবং শব্দের সঠিক উচ্চারণ ও অর্থ আয়ত্ত করুন।
+                </p>
 
+                <!-- Lesson Completion Progress -->
+                <div class="pt-2 max-w-md mx-auto">
+                    <div class="flex items-center justify-between text-xs font-semibold text-slate-500 font-bangla mb-1">
+                        <span>লেসন শেখার অগ্রগতি:</span>
+                        <span id="lesson_progress_text" class="text-primary font-bold">0/0</span>
+                    </div>
+                    <div class="w-full bg-slate-200/80 rounded-full h-2 overflow-hidden">
+                        <div id="lesson_progress_bar" class="bg-primary h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Lesson Selector Buttons (API-01) -->
+            <div id="level_container" class="flex justify-center flex-wrap gap-2.5 sm:gap-3.5 mt-8 max-w-4xl mx-auto">
+                <!-- Dynamically populated buttons will appear here -->
+            </div>
+
+            <!-- Search, Difficulty Filters & Quick Actions Bar -->
+            <div class="mt-10 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-4">
+                <!-- Search Input with clear button -->
+                <div class="w-full lg:w-96 relative flex items-center">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400 text-sm"></i>
+                    <input id="input_search" type="text" placeholder="শব্দ বা অর্থ দিয়ে খুঁজুন (Search vocabulary)..."
+                           class="w-full pl-10 pr-20 py-2.5 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-blue-100 outline-none text-sm transition-all">
+                    
+                    <button id="btn_clear_search" class="hidden absolute right-14 text-slate-400 hover:text-slate-600 p-1" title="মুছে ফেলুন">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    
+                    <button id="btn_search" class="absolute right-1.5 px-3.5 py-1.5 rounded-lg bg-primary hover:bg-blue-700 text-white font-medium text-xs transition-colors flex items-center gap-1 font-bangla">
+                        <span>খুঁজুন</span>
+                    </button>
                 </div>
 
-                <div class="modal-action">
-                    <form method="dialog">
-                        <!-- if there is a button in form, it will close the modal -->
-                        <button class="btn">Close</button>
-                    </form>
+                <!-- Difficulty Filters -->
+                <div class="flex items-center gap-1.5 flex-wrap justify-center font-bangla text-xs">
+                    <span class="text-slate-400 font-semibold mr-1">ফিল্টার:</span>
+                    <button data-filter="all" class="difficulty-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-primary text-white transition-all shadow-2xs">সবগুলো</button>
+                    <button data-filter="Easy" class="difficulty-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-all">সহজ (Easy)</button>
+                    <button data-filter="Medium" class="difficulty-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-all">মধ্যম (Medium)</button>
+                    <button data-filter="Hard" class="difficulty-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-all">কঠিন (Hard)</button>
+                </div>
+
+                <!-- Quick Action Practice Button -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openFlashcardModal()" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-xs border border-amber-200/80 transition-all flex items-center gap-2 font-bangla">
+                        <i class="fa-solid fa-layer-group text-amber-600"></i>
+                        <span>ফ্ল্যাশকার্ড প্র্যাকটিস</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Spinner Indicator -->
+            <div id="spinner" class="py-20 flex flex-col items-center justify-center space-y-4 hidden">
+                <div class="w-12 h-12 border-4 border-blue-200 border-t-primary rounded-full animate-spin"></div>
+                <p class="font-bangla text-slate-500 font-medium text-sm animate-pulse">ভোকাবুলারি লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</p>
+            </div>
+
+            <!-- Word Cards Container (API-02) -->
+            <div id="word_container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-8">
+                <!-- Initial placeholder before selecting any lesson -->
+                <div class="col-span-full flex flex-col items-center justify-center py-20 px-6 text-center bg-white rounded-3xl border border-slate-200/80 shadow-xs space-y-3">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 text-primary flex items-center justify-center text-3xl mb-2">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <p class="font-bangla text-slate-500 text-lg">আপনি এখনো কোন Lesson Select করেননি</p>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-primary font-bangla">একটি Lesson Select করুন।</h3>
+                    <p class="text-xs text-slate-400 font-bangla">উপরে দেওয়া যেকোনো লেসন বাটনে ক্লিক করে পড়া শুরু করুন।</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4. VOCABULARY DETAILS MODAL (API-03)       -->
+        <!-- ========================================== -->
+        <dialog id="word_modal" class="modal rounded-3xl p-0 backdrop:bg-slate-900/60 backdrop:backdrop-blur-xs max-w-xl w-11/12 shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="bg-white p-6 sm:p-8 relative">
+                <!-- Close cross top-right -->
+                <form method="dialog">
+                    <button class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors" aria-label="Close dialog">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </form>
+
+                <!-- Word Details Placeholder injected by JS -->
+                <div id="word_detail"></div>
+            </div>
+        </dialog>
+
+        <!-- ========================================== -->
+        <!-- 5. INTERACTIVE FLASHCARD MODAL             -->
+        <!-- ========================================== -->
+        <dialog id="flashcard_modal" class="modal rounded-3xl p-0 backdrop:bg-slate-900/60 backdrop:backdrop-blur-xs max-w-lg w-11/12 shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="bg-white p-6 sm:p-8 relative">
+                <!-- Close cross -->
+                <form method="dialog">
+                    <button class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors" aria-label="Close flashcard modal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </form>
+
+                <div class="text-center space-y-4">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-2 text-primary font-bold text-sm font-bangla">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>ফ্ল্যাশকার্ড টেস্ট</span>
+                        </div>
+                        <span id="flashcard_counter" class="text-xs font-semibold bg-slate-100 px-3 py-1 rounded-full text-slate-600">1 / 6</span>
+                    </div>
+
+                    <!-- 3D Flip Card -->
+                    <div id="flashcard_element" onclick="flipFlashcard()" class="flip-card perspective-1000 cursor-pointer my-4">
+                        <div class="flip-card-inner rounded-2xl shadow-lg border border-blue-200 bg-gradient-to-br from-primary to-blue-700 p-8 flex items-center justify-center">
+                            <div class="flip-card-front text-white">
+                                <!-- Populated dynamically -->
+                            </div>
+                            <div class="flip-card-back bg-white text-slate-800 border border-slate-200">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nav Controls -->
+                    <div class="flex items-center justify-between pt-2">
+                        <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-all flex items-center gap-1.5 font-bangla">
+                            <i class="fa-solid fa-chevron-left text-xs"></i> আগের শব্দ
+                        </button>
+                        <button onclick="flipFlashcard()" class="px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-primary text-sm font-semibold transition-all font-bangla">
+                            <i class="fa-solid fa-rotate text-xs"></i> উল্টান (Flip)
+                        </button>
+                        <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-primary hover:bg-blue-700 text-white text-sm font-semibold transition-all flex items-center gap-1.5 font-bangla">
+                            পরের শব্দ <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </dialog>
 
+        <!-- ========================================== -->
+        <!-- 6. SAVED WORDS SLIDE-IN DRAWER             -->
+        <!-- ========================================== -->
+        <div id="saved_words_drawer" class="fixed inset-0 z-50 hidden">
+            <!-- Backdrop -->
+            <div id="saved_drawer_backdrop" onclick="closeSavedDrawer()" class="drawer-backdrop fixed inset-0 bg-slate-900/50 backdrop-blur-xs opacity-0"></div>
 
-    </section>
-    <!-- freequeently asked question section -->
-    <section class="w-11/12 mx-auto mt-10 space-y-4 lg:mt-20">
-        <h1 class="text-center text-4xl mb-10 md:mb-20 font-bold"><span class="text-primary">Freequently</span> Asked
-            Questions
-        </h1>
-        <div class="collapse collapse-arrow bg-gray-100 rounded-lg border border-base-300">
-            <input type="radio" name="my-accordion-2" checked="checked" />
-            <div class="collapse-title font-semibold">1.How can I start learning English on this website?</div>
-            <div class="collapse-content text-gray-500 text-sm">You can start learning English by signing up for an
-                account and
-                selecting a lesson that matches your current skill level.</div>
-        </div>
-        <div class="collapse collapse-arrow bg-gray-100 rounded-lg border border-base-300">
-            <input type="radio" name="my-accordion-2" />
-            <div class="collapse-title font-semibold">2.Is this website free to use?</div>
-            <div class="collapse-content text-gray-500 text-sm">Yes, the basic features of this website are free to use.
-                However, some
-                advanced features may require a subscription.</div>
-        </div>
-        <div class="collapse collapse-arrow bg-gray-100 rounded-lg border border-base-300">
-            <input type="radio" name="my-accordion-2" />
-            <div class="collapse-title font-semibold">3.Do I need to create an account?</div>
-            <div class="collapse-content text-gray-500 text-sm">Yes, you need to create an account to use the website.
+            <!-- Drawer Panel -->
+            <div id="saved_drawer_panel" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md bg-slate-50 shadow-2xl flex flex-col justify-between translate-x-full z-10 border-l border-slate-200">
+                <!-- Drawer Header -->
+                <div class="p-5 bg-white border-b border-slate-200/80 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-heart text-rose-500 text-lg"></i>
+                        <h3 class="font-bold text-slate-800 text-lg font-bangla">সংরক্ষিত শব্দসমূহ (Favorites)</h3>
+                        <span id="saved_counter_badge" class="ml-1.5 px-2 py-0.5 rounded-full bg-rose-100 text-rose-600 text-xs font-bold font-sans">0</span>
+                    </div>
+                    <button onclick="closeSavedDrawer()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Saved Words List Container -->
+                <div id="saved_words_list" class="p-5 flex-1 overflow-y-auto space-y-3">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Drawer Footer Actions -->
+                <div class="p-4 bg-white border-t border-slate-200 flex items-center justify-between gap-3">
+                    <button onclick="clearAllSavedWords()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 font-bangla px-3 py-2 rounded-lg hover:bg-rose-50 transition-colors">
+                        <i class="fa-solid fa-trash-can mr-1"></i> সবগুলো মুছুন
+                    </button>
+                    <button onclick="closeSavedDrawer()" class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs font-bangla transition-colors">
+                        বন্ধ করুন
+                    </button>
+                </div>
             </div>
         </div>
-        <div class="collapse collapse-arrow bg-gray-100 rounded-lg border border-base-300">
-            <input type="radio" name="my-accordion-2" />
-            <div class="collapse-title font-semibold">4. How can I build my English vocabulary?</div>
-            <div class="collapse-content text-gray-500 text-sm">You can build your English vocabulary by practicing
-                regularly and
-                using the vocabulary tools available on the website.</div>
-        </div>
-        <div class="collapse collapse-arrow bg-gray-100 rounded-lg border border-base-300">
-            <input type="radio" name="my-accordion-2" />
-            <div class="collapse-title font-semibold">5. Do you offer certificates for completed courses?</div>
-            <div class="collapse-content text-gray-500 text-sm">Yes, we offer certificates for completed courses.</div>
-        </div>
-    </section>
-    <!-- Footer -->
-    <footer class="footer bg-base-200 text-base-content p-10 mt-10 lg:mt-20">
-        <section class="w-11/12 mx-auto flex flex-col md:flex-row justify-between items-center">
-            <aside class="flex flex-col items-center md:items-start">
-                <a class="flex items-center gap-2">
-                    <span class="font-bold text-xl">English</span>
-                    <img src="./assets/logo.png" alt="Logo" class="h-8">
-                    <span class="font-bangla text-xl">জানালা</span>
-                </a>
-                <p class="font-bangla mt-2">ইংরেজি শিখুন সহজে</p>
-                <p class="text-sm">Providing ED-Tech Applications since 2025</p>
-            </aside>
-            <nav class="flex flex-col items-center md:items-start">
-                <h6 class="footer-title text-black opacity-100">FOLLOW US</h6>
-                <div class="grid grid-flow-col gap-4">
-                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook text-2xl"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube text-2xl"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram text-2xl"></i></a>
+
+        <!-- ========================================== -->
+        <!-- 7. FREQUENTLY ASKED QUESTIONS (FAQ)        -->
+        <!-- ========================================== -->
+        <section id="faq_section" class="w-11/12 max-w-4xl mx-auto py-16 scroll-mt-20">
+            <div class="text-center space-y-3 mb-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 text-xs font-semibold font-bangla">
+                    <i class="fa-solid fa-circle-question"></i> সাধারণ জিজ্ঞাসা
                 </div>
-            </nav>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                    <span class="gradient-text">Frequently</span> Asked Questions
+                </h2>
+                <p class="font-bangla text-slate-500 text-base">
+                    কোর্স ও প্রোগ্রামিং সংক্রান্ত প্রয়োজনীয় কিছু গুরুত্বপূর্ণ প্রশ্নোত্তর
+                </p>
+            </div>
+
+            <!-- Modern Accordion Stack -->
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden transition-all duration-200">
+                    <details class="group" open>
+                        <summary class="flex justify-between items-center font-bold text-slate-800 p-5 sm:p-6 cursor-pointer list-none select-none hover:text-primary transition-colors">
+                            <span class="flex items-center gap-3 font-bangla text-base sm:text-lg">
+                                <span class="w-8 h-8 rounded-xl bg-blue-50 text-primary flex items-center justify-center text-sm font-bold">১</span>
+                                var, let এবং const এর মধ্যে মূল পার্থক্য কী?
+                            </span>
+                            <span class="transition group-open:rotate-180 text-slate-400">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </span>
+                        </summary>
+                        <div class="px-5 sm:px-6 pb-6 text-slate-600 font-bangla text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-4 space-y-2">
+                            <p><strong>১. var:</strong> Function-scoped, একই স্কোপে পুনরায় ডিক্লেয়ার ও রিঅ্যাসাইন করা যায় এবং Hoisting এর কারণে undefined দেখায়। আধুনিক কোডে এটি পরিহার করা হয়।</p>
+                            <p><strong>২. let:</strong> Block-scoped (যেমন if, for লুপের ভেতর), পুনরায় একই নামে ডিক্লেয়ার করা যায় না তবে মান পরিবর্তন (Reassign) করা যায়।</p>
+                            <p><strong>৩. const:</strong> Block-scoped, যার মান কখনোই পরিবর্তন (Reassign) করা যায় না এবং ডিক্লেয়ার করার সময়ই মান দিতে হয়। কনস্ট্যান্ট মানের জন্য এটি আদর্শ।</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden transition-all duration-200">
+                    <details class="group">
+                        <summary class="flex justify-between items-center font-bold text-slate-800 p-5 sm:p-6 cursor-pointer list-none select-none hover:text-primary transition-colors">
+                            <span class="flex items-center gap-3 font-bangla text-base sm:text-lg">
+                                <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm font-bold">২</span>
+                                map(), forEach() এবং filter() এর কাজের পার্থক্য কী?
+                            </span>
+                            <span class="transition group-open:rotate-180 text-slate-400">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </span>
+                        </summary>
+                        <div class="px-5 sm:px-6 pb-6 text-slate-600 font-bangla text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-4 space-y-2">
+                            <p><strong>১. forEach():</strong> এটি অ্যারের প্রতিটি উপাদানের উপর একটি ফাংশন চালায় কিন্তু কোনো নতুন অ্যারে রিটার্ন করে না (রিটার্ন মান undefined)।</p>
+                            <p><strong>২. map():</strong> অ্যারের প্রতিটি উপাদানকে ট্রান্সফর্ম করে এবং একই দৈর্ঘ্যের একটি <em>নতুন অ্যারে</em> রিটার্ন করে।</p>
+                            <p><strong>৩. filter():</strong> শর্ত পূরণ করা উপাদানগুলো খুঁজে নিয়ে শুধু সেগুলোকে নিয়ে একটি <em>নতুন ফিল্টার্ড অ্যারে</em> তৈরি করে রিটার্ন করে।</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden transition-all duration-200">
+                    <details class="group">
+                        <summary class="flex justify-between items-center font-bold text-slate-800 p-5 sm:p-6 cursor-pointer list-none select-none hover:text-primary transition-colors">
+                            <span class="flex items-center gap-3 font-bangla text-base sm:text-lg">
+                                <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm font-bold">৩</span>
+                                Arrow Function এবং Regular Function এর পার্থক্য কী?
+                            </span>
+                            <span class="transition group-open:rotate-180 text-slate-400">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </span>
+                        </summary>
+                        <div class="px-5 sm:px-6 pb-6 text-slate-600 font-bangla text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-4 space-y-2">
+                            <p><strong>১. সিনট্যাক্স:</strong> Arrow ফাংশন সংক্ষিপ্ত <code>() =&gt; {}</code> সিনট্যাক্স ব্যবহার করে, এক লাইনের ক্ষেত্রে রিটার্ন কিওয়ার্ড ছাড়া সরাসরি মান রিটার্ন করে।</p>
+                            <p><strong>২. this বাইন্ডিং:</strong> Regular ফাংশনের নিজস্ব <code>this</code> থাকে যা নির্ভর করে ফাংশনটি কীভাবে কল করা হয়েছে। অপরদিকে Arrow ফাংশনের নিজস্ব <code>this</code> নেই, এটি বাইরের lexical স্কোপ থেকে <code>this</code> গ্রহণ করে।</p>
+                            <p><strong>৩. Constructor:</strong> Arrow ফাংশনকে <code>new</code> কীওয়ার্ড দিয়ে কনস্ট্রাক্টর হিসেবে ব্যবহার করা যায় না।</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden transition-all duration-200">
+                    <details class="group">
+                        <summary class="flex justify-between items-center font-bold text-slate-800 p-5 sm:p-6 cursor-pointer list-none select-none hover:text-primary transition-colors">
+                            <span class="flex items-center gap-3 font-bangla text-base sm:text-lg">
+                                <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm font-bold">৪</span>
+                                JavaScript এ Closure এবং Promise কীভাবে কাজ করে?
+                            </span>
+                            <span class="transition group-open:rotate-180 text-slate-400">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </span>
+                        </summary>
+                        <div class="px-5 sm:px-6 pb-6 text-slate-600 font-bangla text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-4 space-y-2">
+                            <p><strong>Closure:</strong> যখন একটি ইনার ফাংশন তার বাইরের আউটার ফাংশনের ভ্যারিয়েবলগুলোকে এক্সেস করতে পারে (এমনকি আউটার ফাংশনটির এক্সিকিউশন শেষ হয়ে যাওয়ার পরও), তখন তাকে Closure বলে। এটি ডাটা এনক্যাপসুলেশন ও প্রাইভেট ভ্যারিয়েবল তৈরিতে ব্যবহৃত হয়।</p>
+                            <p><strong>Promise:</strong> অ্যাসিনক্রোনাস (Asynchronous) অপারেশন পরিচালনার জন্য Promise ব্যবহৃত হয়। এটি ৩টি অবস্থায় থাকতে পারে: Pending, Resolved (Fulfilled), অথবা Rejected। <code>.then()</code> বা <code>async/await</code> দিয়ে এর ফলাফল গ্রহণ করা হয়।</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden transition-all duration-200">
+                    <details class="group">
+                        <summary class="flex justify-between items-center font-bold text-slate-800 p-5 sm:p-6 cursor-pointer list-none select-none hover:text-primary transition-colors">
+                            <span class="flex items-center gap-3 font-bangla text-base sm:text-lg">
+                                <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm font-bold">৫</span>
+                                ওয়েবসাইটে শব্দের সঠিক উচ্চারণ (Audio Pronunciation) কীভাবে কাজ করে?
+                            </span>
+                            <span class="transition group-open:rotate-180 text-slate-400">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </span>
+                        </summary>
+                        <div class="px-5 sm:px-6 pb-6 text-slate-600 font-bangla text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-4">
+                            ওয়েবসাইটটি ব্রাউজারের আধুনিক <code>SpeechSynthesisUtterance</code> ওয়েব স্পিচ এপিআই ব্যবহার করে নেটিভ ইংলিশ উচ্চারণ প্রদান করে। যেকোনো শব্দ কার্ডের স্পিকার আইকনে ক্লিক করলেই স্পষ্ট উচ্চারণ শুনতে পারবেন।
+                        </div>
+                    </details>
+                </div>
+            </div>
         </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 8. FOOTER                                  -->
+    <!-- ========================================== -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="w-11/12 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <!-- Brand -->
+            <div class="md:col-span-5 space-y-3 text-center md:text-left">
+                <a href="#" class="inline-flex items-center gap-2">
+                    <span class="font-extrabold text-2xl text-white">English</span>
+                    <img src="./assets/logo.png" alt="Logo" class="w-7 h-7 object-contain">
+                    <span class="font-bangla font-bold text-2xl text-blue-400">জানালা</span>
+                </a>
+                <p class="font-bangla text-slate-400 text-sm">
+                    ইংরেজি শিখুন সহজে, নির্ভুল উচ্চারণে এবং আত্মবিশ্বাসের সাথে।
+                </p>
+                <p class="text-xs text-slate-500">
+                    Dedicated to Modern Ed-Tech & Interactive Learning • 2026
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="md:col-span-4 flex flex-wrap justify-center md:justify-start gap-6 text-sm font-bangla">
+                <a href="#vocabulary_section" class="hover:text-white transition-colors">লেসনসমূহ</a>
+                <button onclick="openFlashcardModal()" class="hover:text-white transition-colors">ফ্ল্যাশকার্ড টেস্ট</button>
+                <button onclick="openSavedDrawer()" class="hover:text-white transition-colors">সংরক্ষিত শব্দ</button>
+                <a href="#faq_section" class="hover:text-white transition-colors">জিজ্ঞাসা ও উত্তর</a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="md:col-span-3 flex flex-col items-center md:items-end space-y-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 font-sans">CONNECT WITH US</span>
+                <div class="flex items-center gap-3">
+                    <a href="https://facebook.com" target="_blank" rel="noreferrer" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-primary text-slate-300 hover:text-white flex items-center justify-center transition-all">
+                        <i class="fa-brands fa-facebook-f text-sm"></i>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" rel="noreferrer" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center transition-all">
+                        <i class="fa-brands fa-youtube text-sm"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noreferrer" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center transition-all">
+                        <i class="fa-brands fa-instagram text-sm"></i>
+                    </a>
+                    <a href="https://github.com/sojibahmed007/English_janala" target="_blank" rel="noreferrer" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all">
+                        <i class="fa-brands fa-github text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-11/12 max-w-7xl mx-auto pt-8 mt-8 border-t border-slate-800 text-center text-xs text-slate-600 font-bangla">
+            © 2026 English জানালা • All rights reserved. Created with passion for excellence.
+        </div>
     </footer>
 
+    <!-- ========================================== -->
+    <!-- 9. TOAST NOTIFICATION CONTAINER            -->
+    <!-- ========================================== -->
+    <div id="toast_container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile_menu");
+            if (menu) menu.classList.toggle("hidden");
+        }
+    </script>
+
+    <!-- Main JavaScript App Logic -->
     <script src="./script/index.js"></script>
 </body>
 
